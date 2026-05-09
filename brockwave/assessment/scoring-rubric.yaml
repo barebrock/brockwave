@@ -1,0 +1,97 @@
+# Brockwave Digital — Scoring Rubric
+# Defines how opportunities are scored, ranked, and categorized.
+
+---
+
+# SCORING DIMENSIONS (each rated 1-5)
+scoring_dimensions:
+  impact:
+    description: "Business impact if automated (time saved, revenue gained, errors reduced)"
+    weight: 0.35
+    levels:
+      1: "Negligible — minor convenience"
+      2: "Low — saves <2 hrs/week"
+      3: "Medium — saves 2-10 hrs/week or meaningful quality improvement"
+      4: "High — saves 10-25 hrs/week or significant revenue impact"
+      5: "Transformative — saves 25+ hrs/week, enables new capabilities, or major revenue impact"
+
+  feasibility:
+    description: "How easy it is to implement given current tech stack, data quality, and constraints"
+    weight: 0.25
+    levels:
+      1: "Very difficult — custom build required, major integration challenges"
+      2: "Difficult — significant customization or change management needed"
+      3: "Moderate — some existing tools can be leveraged, moderate effort"
+      4: "Easy — off-the-shelf or low-code solution available"
+      5: "Plug-and-play — turnkey solution, minimal setup"
+
+  roi:
+    description: "Return on investment (cost savings / revenue gain vs. implementation cost)"
+    weight: 0.25
+    levels:
+      1: "Negative or unknown ROI"
+      2: "Payback > 18 months"
+      3: "Payback 12-18 months"
+      4: "Payback 6-12 months"
+      5: "Payback < 6 months"
+
+  urgency:
+    description: "How time-sensitive this opportunity is"
+    weight: 0.15
+    levels:
+      1: "No urgency — nice to have someday"
+      2: "Low — address this year"
+      3: "Medium — should address in next 6 months"
+      4: "High — causing active pain, address in 1-3 months"
+      5: "Critical — actively losing money/customers, address immediately"
+
+# COMPOSITE SCORE
+composite_score:
+  formula: "(impact × 0.35) + (feasibility × 0.25) + (roi × 0.25) + (urgency × 0.15)"
+  max_score: 5.0
+
+# TIERS — How to categorize and present opportunities
+tiers:
+  quick_wins:
+    description: "High impact, high feasibility, fast ROI. Do these first."
+    min_score: 4.0
+    typical_timeline: "1-4 weeks"
+  strategic_plays:
+    description: "High impact but more effort. Plan and execute methodically."
+    min_score: 3.0
+    max_score_below: 4.0
+    typical_timeline: "1-3 months"
+  incremental_improvements:
+    description: "Moderate value, easy wins. Stack them for compounding effect."
+    min_score: 2.5
+    max_score_below: 3.0
+    typical_timeline: "2-6 weeks"
+  explore_later:
+    description: "Lower priority or high effort. Revisit when fundamentals are in place."
+    max_score_below: 2.5
+    typical_timeline: "6+ months"
+
+# READINESS INDICATORS (from company profile + constraints)
+readiness_factors:
+  tech_maturity_bonus:
+    description: "Bonus if company is tech-ready (cloud-based, APIs, existing tools)"
+    cloud_pct_threshold: 60        # % cloud-based triggers bonus
+    api_integrations_bonus: 0.3     # +0.3 to feasibility if APIs exist
+    existing_crm_bonus: 0.2         # +0.2 if CRM is in place
+
+  readiness_penalties:
+    description: "Penalties for blockers"
+    compliance_heavy_penalty: -0.3  # -0.3 to feasibility if HIPAA/PCI/etc.
+    change_resistance_penalty:      # per level above 3
+      per_point: -0.2
+    data_silos_penalty: -0.3        # systems don't talk to each other
+
+# OUTPUT CATEGORIES
+output_sections:
+  executive_summary: true
+  current_state_assessment: true
+  opportunity_matrix: true        # scored table of all opportunities
+  prioritized_recommendations: true
+  implementation_roadmap: true    # phased plan (Q1, Q2, Q3+)
+  investment_summary: true        # estimated costs and savings
+  next_steps: true

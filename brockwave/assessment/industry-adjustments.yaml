@@ -1,0 +1,133 @@
+# Brockwave Digital — Industry-Specific Scoring Adjustments
+# These modifiers are applied to the base scores based on industry.
+# Positive = higher priority for this industry, Negative = lower priority.
+
+---
+
+industry_adjustments:
+
+  "Home Services":
+    description: "HVAC, plumbing, electrical, landscaping, etc."
+    modifiers:
+      customer_service_chatbot: { impact: +0.5, urgency: +0.5 }   # after-hours calls are huge
+      lead_nurture_automation: { impact: +0.5, roi: +0.5 }        # fast response = won jobs
+      appointment_scheduling: { impact: +0.5, urgency: +0.5 }     # dispatch is critical
+      email_automation: { roi: +0.5 }                              # maintenance reminders = recurring revenue
+      review_reputation: { impact: +0.5 }                          # reviews drive local SEO
+      social_media_ai: { impact: -0.5, urgency: -0.5 }            # less relevant
+      content_creation_ai: { impact: -0.3 }                        # less relevant
+      knowledge_base_ai: { impact: -0.3 }                          # homeowners don't self-serve much
+
+  "Healthcare":
+    description: "Medical practices, dental, clinics"
+    modifiers:
+      appointment_scheduling: { impact: +0.5, urgency: +0.5 }     # no-shows cost $$
+      document_workflow: { impact: +0.5, feasibility: -0.3 }      # compliance adds complexity
+      customer_service_chatbot: { feasibility: -0.5 }              # HIPAA constraints
+      data_integration_sync: { impact: +0.5 }                      # EHR integration
+      email_automation: { feasibility: -0.3 }                      # HIPAA consent
+      hr_onboarding_auto: { impact: +0.3 }                         # credentialing overhead
+
+  "Legal":
+    description: "Law firms, legal services"
+    modifiers:
+      document_workflow: { impact: +0.5, roi: +0.5 }               # billable hours recovery
+      data_integration_sync: { impact: +0.5 }                      # case management + billing
+      customer_service_chatbot: { feasibility: -0.3 }              # ethics/confidentiality
+      reporting_dashboards: { roi: +0.3 }                          # utilization tracking
+      content_creation_ai: { feasibility: -0.5 }                   # ethical concerns
+      lead_nurture_automation: { impact: +0.3 }                    # intake automation
+
+  "Real Estate":
+    description: "Agencies, brokerages, property management"
+    modifiers:
+      lead_nurture_automation: { impact: +0.5, roi: +0.5, urgency: +0.5 }  # leads go cold fast
+      customer_service_chatbot: { impact: +0.3 }                            # 24/7 property inquiries
+      content_creation_ai: { impact: +0.5, feasibility: +0.5 }              # listing descriptions, social
+      social_media_ai: { impact: +0.5 }                                     # visual marketing
+      email_automation: { roi: +0.5 }                                       # drip campaigns for buyers
+      appointment_scheduling: { impact: +0.3 }                              # showing coordination
+
+  "Retail / E-Commerce":
+    description: "Brick-and-mortar, online stores, DTC brands"
+    modifiers:
+      customer_service_chatbot: { impact: +0.5, roi: +0.5 }       # cart abandonment, product Q&A
+      inventory_management: { impact: +0.5 }                       # stock optimization
+      email_automation: { roi: +0.5, urgency: +0.3 }              # abandoned cart, lifecycle
+      content_creation_ai: { impact: +0.3, feasibility: +0.5 }    # product descriptions
+      social_media_ai: { impact: +0.3 }                            # social commerce
+      reporting_dashboards: { impact: +0.3 }                       # sales analytics
+
+  "Manufacturing":
+    description: "Production, assembly, industrial"
+    modifiers:
+      document_workflow: { impact: +0.5 }                          # work orders, QA docs
+      data_integration_sync: { impact: +0.5, roi: +0.5 }          # ERP + MES integration
+      reporting_dashboards: { impact: +0.5, urgency: +0.3 }       # OEE, throughput metrics
+      invoice_ap_processing: { impact: +0.5 }                      # high volume
+      customer_service_chatbot: { impact: -0.3 }                   # B2B, not consumer-facing
+      social_media_ai: { impact: -0.5 }                            # low relevance
+
+  "Professional Services":
+    description: "Consulting, accounting, marketing agencies"
+    modifiers:
+      document_workflow: { impact: +0.5, roi: +0.5 }               # proposals, SOWs, deliverables
+      reporting_dashboards: { impact: +0.3 }                       # utilization, margin tracking
+      lead_nurture_automation: { impact: +0.3 }                    # pipeline management
+      content_creation_ai: { impact: +0.3, feasibility: +0.5 }     # thought leadership content
+      appointment_scheduling: { impact: +0.3 }                     # client meeting coordination
+      hr_onboarding_auto: { impact: +0.3 }                         # consultant onboarding
+
+  "Restaurant / Food Service":
+    description: "Restaurants, cafes, catering"
+    modifiers:
+      customer_service_chatbot: { impact: +0.3 }                   # reservation inquiries
+      appointment_scheduling: { impact: +0.5 }                     # reservations, events
+      email_automation: { roi: +0.3 }                              # loyalty programs
+      social_media_ai: { impact: +0.3, feasibility: +0.5 }         # food photography, promos
+      content_creation_ai: { feasibility: +0.5 }                   # menu descriptions
+      reporting_dashboards: { impact: +0.3 }                       # sales, labor cost tracking
+
+  "Construction":
+    description: "General contractors, specialty trades"
+    modifiers:
+      document_workflow: { impact: +0.5, urgency: +0.3 }           # permits, change orders, subcontracts
+      reporting_dashboards: { impact: +0.5 }                       # project profitability
+      data_integration_sync: { impact: +0.5 }                      # estimating + project management + accounting
+      appointment_scheduling: { impact: +0.3 }                     # site visits, inspections
+      lead_nurture_automation: { impact: +0.3 }                    # bid follow-up
+      invoice_ap_processing: { impact: +0.3 }                      # progress billing
+
+  "Logistics":
+    description: "Trucking, freight, warehousing, delivery"
+    modifiers:
+      data_integration_sync: { impact: +0.5, roi: +0.5 }           # TMS + WMS + accounting
+      reporting_dashboards: { impact: +0.5, urgency: +0.3 }       # fleet metrics, on-time delivery
+      document_workflow: { impact: +0.5 }                          # BOLs, PODs, compliance docs
+      customer_service_chatbot: { impact: +0.3 }                   # shipment tracking
+      invoice_ap_processing: { impact: +0.5 }                      # high volume, factoring
+      appointment_scheduling: { impact: +0.3 }                     # dock scheduling
+
+  "Education":
+    description: "Schools, training programs, edtech"
+    modifiers:
+      email_automation: { impact: +0.5, roi: +0.3 }                # parent communication, enrollment
+      appointment_scheduling: { impact: +0.3 }                     # parent-teacher, advising
+      hr_onboarding_auto: { impact: +0.5 }                         # high turnover, seasonal staff
+      document_workflow: { impact: +0.3 }                          # enrollment, compliance
+      customer_service_chatbot: { impact: +0.3 }                   # admissions FAQ
+      reporting_dashboards: { impact: +0.3 }                       # enrollment, retention metrics
+
+  "Technology / SaaS":
+    description: "Software companies, tech startups"
+    modifiers:
+      customer_service_chatbot: { impact: +0.3, feasibility: +0.5 } # API-friendly, tech-savvy users
+      lead_nurture_automation: { impact: +0.5, roi: +0.5 }         # product-led growth
+      content_creation_ai: { impact: +0.5, feasibility: +0.5 }     # docs, blogs, case studies
+      reporting_dashboards: { impact: +0.5 }                       # MRR, churn, CAC
+      data_integration_sync: { impact: +0.3 }                      # CRM + product analytics
+      email_automation: { roi: +0.5 }                              # lifecycle, activation
+
+  "Other":
+    description: "Default — no industry-specific adjustments"
+    modifiers: {}

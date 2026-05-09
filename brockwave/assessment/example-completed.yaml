@@ -1,0 +1,160 @@
+# Example Completed Assessment
+# Brockwave Digital — Sample client: "Peak Plumbing & HVAC"
+
+company_profile:
+  company_name: "Peak Plumbing & HVAC"
+  industry: "Home Services"
+  annual_revenue_range: "1M-5M"
+  employee_count: 28
+  number_of_locations: 2
+  primary_business_model: "B2C"
+  years_in_business: 12
+  tech_comfort_level: 2
+
+tech_stack:
+  uses_crm: "yes"
+  crm_name: "ServiceTitan"
+  uses_accounting_software: "yes"
+  accounting_software: "QuickBooks Online"
+  uses_project_management: "no"
+  pm_tool: ""
+  uses_helpdesk_tickets: "no"
+  helpdesk_tool: ""
+  uses_marketing_automation: "no"
+  marketing_tool: ""
+  uses_erp: "no"
+  erp_name: ""
+  has_api_integrations: "no"
+  cloud_based_pct: 40
+  data_silos: "yes"
+  it_support: "msp"
+
+customer_facing:
+  support_channels:
+    - "phone"
+    - "email"
+  avg_support_tickets_monthly: 180
+  avg_response_time_hours: 4
+  has_faq_knowledge_base: "no"
+  handles_appointments: "yes"
+  has_online_booking: "no"
+  customer_onboarding_manual: "yes"
+  follow_up_outreach: "manual"
+  review_reputation_mgmt: "manual"
+
+internal_ops:
+  data_entry_hours_weekly: 20
+  report_generation: "manual"
+  invoice_processing: "semi-automated"
+  inventory_management: "spreadsheet"
+  hr_onboarding: "manual"
+  employee_scheduling: "spreadsheet"
+  document_management: "mixed"
+  compliance_requirements: "none"
+  meeting_scheduling_hours_weekly: 3
+
+marketing_sales:
+  lead_generation_method: "mixed"
+  leads_per_month: 120
+  lead_response_time_minutes: 45
+  email_marketing: "manual"
+  social_media_mgmt: "manual"
+  content_creation: "in-house"
+  proposal_generation: "templates"
+  sales_forecasting: "spreadsheet"
+  lost_leads_tracked: "no"
+
+pain_points:
+  top_3_frictions:
+    - "Leads calling after hours go unanswered"
+    - "Technicians spend hours on paperwork instead of jobs"
+    - "No follow-up after service — missing repeat revenue"
+  most_time_consuming_task: "Dispatching and scheduling technicians manually"
+  most_expensive_process: "Missed calls and after-hours leads going to competitors"
+  biggest_bottleneck: "Office admin is the single point of failure for scheduling"
+  what_would_you_automate_if_you_could: "Answer calls 24/7, dispatch techs automatically, follow up with customers"
+  automation_budget_range: "15k-50k"
+  timeline_expectation: "3-6 months"
+  previous_automation_attempts: "yes — tried Zapier but gave up"
+
+constraints:
+  data_privacy_concerns: "no"
+  regulatory_compliance: "none"
+  change_resistance_level: 4
+  training_availability: "low"
+  internet_reliability: "good"
+  must_keep_humans_in_loop: "yes — dispatch decisions, pricing quotes"
+
+opportunities_catalog:
+  customer_service_chatbot:
+    impact: 5
+    feasibility: 4
+    roi: 5
+    urgency: 5
+    notes: "After-hours calls are costing an estimated $8-12k/month in lost jobs"
+  lead_nurture_automation:
+    impact: 4
+    feasibility: 4
+    roi: 5
+    urgency: 4
+    notes: "45-min lead response time — industry standard is under 5 min"
+  invoice_ap_processing:
+    impact: 2
+    feasibility: 3
+    roi: 2
+    urgency: 1
+    notes: "Already semi-automated via ServiceTitan; marginal improvement"
+  appointment_scheduling:
+    impact: 5
+    feasibility: 3
+    roi: 4
+    urgency: 5
+    notes: "Manual dispatch is the #1 bottleneck; online booking would reduce admin load"
+  document_workflow:
+    impact: 3
+    feasibility: 3
+    roi: 3
+    urgency: 3
+    notes: "Techs spend 1-2 hrs/day on paperwork — digitizing forms would help"
+  data_integration_sync:
+    impact: 4
+    feasibility: 2
+    roi: 3
+    urgency: 3
+    notes: "ServiceTitan and QuickBooks don't sync — manual reconciliation weekly"
+  reporting_dashboards:
+    impact: 3
+    feasibility: 4
+    roi: 3
+    urgency: 2
+    notes: "Owner has no visibility into real-time KPIs"
+  content_creation_ai:
+    impact: 2
+    feasibility: 4
+    roi: 2
+    urgency: 1
+    notes: "Nice-to-have for social media, not a priority"
+  social_media_ai:
+    impact: 2
+    feasibility: 4
+    roi: 2
+    urgency: 1
+    notes: "Low impact for home services — referrals and search matter more"
+  email_automation:
+    impact: 4
+    feasibility: 4
+    roi: 4
+    urgency: 4
+    notes: "Post-service follow-up, review requests, seasonal maintenance reminders"
+  knowledge_base_ai:
+    impact: 2
+    feasibility: 3
+    roi: 2
+    urgency: 2
+    notes: "Could help with FAQ for common homeowner questions"
+  hr_onboarding_auto:
+    impact: 2
+    feasibility: 4
+    roi: 3
+    urgency: 2
+    notes: "Small team, grows slowly — not urgent but easy to set up"
